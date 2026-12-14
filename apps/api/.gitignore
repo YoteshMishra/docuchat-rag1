@@ -1,0 +1,17 @@
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Dependencies
+node_modules/
+
+# Compiled output
+dist/
+
+# Private uploaded documents
+uploads/
+
+# Logs
+*.log
+npm-debug.log*

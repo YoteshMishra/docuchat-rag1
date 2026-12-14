@@ -1,0 +1,69 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum DocumentStatus {
+  PROCESSING
+  ACTIVE
+  FAILED
+  SUPERSEDED
+}
+
+model User {
+  id           String     @id @default(uuid()) @db.Uuid
+  name         String?
+  email        String     @unique
+  passwordHash String
+  documents    Document[]
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+}
+
+model Document {
+  id        String            @id @default(uuid()) @db.Uuid
+  userId    String            @db.Uuid
+  title     String
+  versions  DocumentVersion[]
+  user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+
+  @@index([userId])
+}
+
+model DocumentVersion {
+  id           String         @id @default(uuid()) @db.Uuid
+  documentId   String         @db.Uuid
+  versionNumber Int
+  filePath     String
+  mimeType     String
+  sizeBytes    BigInt
+  checksum     String?
+  status       DocumentStatus @default(PROCESSING)
+  document     Document       @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  chunks       DocumentChunk[]
+  createdAt    DateTime       @default(now())
+
+  @@unique([documentId, versionNumber])
+  @@index([documentId, status])
+}
+
+model DocumentChunk {
+  id               String          @id @default(uuid()) @db.Uuid
+  documentVersionId String         @db.Uuid
+  chunkIndex       Int
+  content          String          @db.Text
+  pageNumber       Int?
+  embedding        Unsupported("vector")?
+  documentVersion  DocumentVersion @relation(fields: [documentVersionId], references: [id], onDelete: Cascade)
+  createdAt        DateTime        @default(now())
+
+  @@unique([documentVersionId, chunkIndex])
+  @@index([documentVersionId])
+}
