@@ -1,0 +1,18 @@
+{
+  "name": "docuchat",
+  "version": "1.0.0",
+  "description": "DocuChat is a document question-answering application that allows users to register, upload PDF documents, and ask questions grounded in their uploaded content.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "api": "npm run dev --prefix apps/api",
+    "web": "npm run dev --prefix apps/web",
+    "dev": "concurrently --kill-others npm:api npm:web"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^9.2.5"
+  }
+}

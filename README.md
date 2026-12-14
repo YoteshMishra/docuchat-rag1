@@ -102,6 +102,24 @@ If the migration has not yet been applied in a development database, use the mig
 
 ## Running the application
 
+### Prerequisites
+- PostgreSQL with pgvector extension configured.
+- Ollama installed with the `llama3.2:1b` model available.
+- Backend and frontend environment variables configured.
+- Dependencies installed in both applications and the project root.
+
+### Start all services
+
+Make sure PostgreSQL and Ollama are running.
+
+From the project root, execute:
+
+```bash
+npm run dev
+
+
+### Start services individually
+
 ### 1. Install dependencies
 
 Open a terminal in the project root and install the frontend and backend dependencies:
